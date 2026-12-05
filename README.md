@@ -11,3 +11,5 @@ Zasady:
 - `VERSION` = MAJOR.MINOR nastepnego wydania (po odcieciu bot podbija);
 - `api.json` - operacje udostepniane innym; `contracts/<dostawca>.json` - operacje uzywane od dostawcy;
 - `migrations/YYYYMMDDHHMM_opis.sql` - tylko expand/contract (DROP/RENAME wymaga etykiety `contract-phase`).
+
+<!-- s13/rejected -->
