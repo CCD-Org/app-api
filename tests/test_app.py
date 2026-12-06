@@ -34,5 +34,11 @@ class AppTest(unittest.TestCase):
             app.notify("fax", "jan@example.com", "x")
 
 
+    def test_get_status_reports_commerce_services(self):
+        s = app.get_status()
+        self.assertEqual((s["dependencies"]["orders"], s["dependencies"]["billing"]), ("ok", "ok"))
+        self.assertTrue(app.get_status({"orders": "down"})["degraded"])
+
+
 if __name__ == "__main__":
     unittest.main()
