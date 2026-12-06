@@ -20,5 +20,21 @@ def get_status(dependencies: dict = None) -> dict:
             "degraded": degraded, "dependencies": deps, "checkedAt": checked_at}
 
 
+NOTIFY_CHANNELS = ("email", "sms")
+
+
+def notify(channel: str, recipient: str, message: str) -> dict:
+    """Operacja notify (api.json) - CCD-19. Wysylka powiadomienia (symulacja: kolejka).
+    Konsumenci: app-web (ustawienia powiadomien), app-billing zespolu CCD2 (faktura e-mailem, CCD2-8)."""
+    if channel not in NOTIFY_CHANNELS:
+        raise ValueError(f"nieznany kanal {channel!r} (dostepne: {', '.join(NOTIFY_CHANNELS)})")
+    if not recipient or not message:
+        raise ValueError("wymagany odbiorca i tresc")
+    import hashlib
+    nid = "N-" + hashlib.sha1(f"{channel}|{recipient}|{message}".encode()).hexdigest()[:8]
+    queued = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return {"id": nid, "channel": channel, "recipient": recipient, "status": "queued", "queuedAt": queued}
+
+
 if __name__ == "__main__":
     print(get_status())

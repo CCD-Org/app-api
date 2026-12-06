@@ -24,6 +24,15 @@ class AppTest(unittest.TestCase):
         self.assertRegex(s["checkedAt"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00$")
         self.assertIn("degraded", s)   # pola z 0.2 bez zmian - app-web 0.2 dalej dziala
 
+    def test_notify(self):
+        n = app.notify("email", "jan@example.com", "Faktura FV/1002")
+        self.assertEqual((n["channel"], n["status"]), ("email", "queued"))
+        self.assertRegex(n["id"], r"^N-[0-9a-f]{8}$")
+
+    def test_notify_rejects_unknown_channel(self):
+        with self.assertRaises(ValueError):
+            app.notify("fax", "jan@example.com", "x")
+
 
 if __name__ == "__main__":
     unittest.main()
