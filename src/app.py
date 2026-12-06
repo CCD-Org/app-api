@@ -7,7 +7,8 @@ def version() -> str:
     return (Path(__file__).resolve().parents[1] / "VERSION").read_text(encoding="utf-8").strip()
 
 
-DEPENDENCIES = {"database": "ok", "payments-gateway": "ok"}   # symulacja stanu zaleznosci
+DEPENDENCIES = {"database": "ok", "payments-gateway": "ok",   # symulacja stanu zaleznosci
+                "orders": "ok", "billing": "ok"}          # CCD-20: uslugi zespolu CCD2 (app-orders, app-billing)
 
 
 def get_status(dependencies: dict = None) -> dict:
