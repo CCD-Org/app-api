@@ -1,0 +1,6 @@
+# CCD-21: zaleznosci raportowane przez getStatus
+dependencies:
+  - database
+  - payments-gateway
+  - orders
+  - billing
